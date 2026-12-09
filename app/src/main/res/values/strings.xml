@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ጀዋሌ</string>
+    <string name="app_name_en">Jewale</string>
+    <string name="tagline">Monitor • Detect • Protect</string>
+    <string name="tagline_am">የስልክዎ ደህንነት በጀዋሌ!</string>
+</resources>
