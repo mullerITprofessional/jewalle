@@ -1,0 +1,48 @@
+name: Build and publish Jewale Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradlew"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build installable debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/jewale-debug.apk
+
+      - name: Publish APK as a GitHub release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: jewale-v1.0.0-build-${{ github.run_number }}
+          name: Jewale Android APK (build ${{ github.run_number }})
+          body: |
+            Installable debug build generated from the Jewale source repository.
+            This is a testing build signed with the standard Android debug key, not a Play Store production release.
+          files: app/build/outputs/apk/debug/jewale-debug.apk
+          make_latest: true
